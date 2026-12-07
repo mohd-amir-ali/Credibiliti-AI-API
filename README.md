@@ -13,7 +13,7 @@ Built by **Mohd Amir Ali**. Product concept: [Why loan rejections feel like a bl
 
 **My workspace** lets a borrower create a username and password, sign in, save and name an assessment, reopen its original inputs and policy result, and keep private PDFs. Saving is explicit. Each report has a bookmarkable link that requires the owning client account. Saved entries show their date, principal and policy outcome. The guest calculator and fictional cases remain available.
 
-**Model lab** estimates whether a US mortgage will reach 90 days past due in its first 24 payment months. A logistic regression trained on Freddie Mac’s 2018 and 2019 samples explains each estimate with exact SHAP values. The lab shows how predictions compared with observed outcomes for 2022 mortgages. INR affordability assessments use the example policy. [Model card and reproduction instructions](docs/MODEL_CARD.md)
+**Model lab** estimates whether a US mortgage will reach 90 days past due in its first 24 payment months. A logistic regression trained on Freddie Mac’s 2018 and 2019 samples explains each estimate with exact SHAP values. The lab shows how predictions compared with observed outcomes for 2022 mortgages. INR affordability assessments use the example policy. [Model card, FinTech model limitations and reproduction instructions](docs/MODEL_CARD.md)
 
 **Assessment** opens five INR products. Pick a loan, enter the relevant figures, then choose **Review my figures**. The review displays the inputs and funding amount. Only **Complete policy assessment** reveals loan status. Editing a request requires a fresh review. Guest drafts stay in memory for the current page session.
 
