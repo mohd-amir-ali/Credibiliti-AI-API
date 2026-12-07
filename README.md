@@ -4,6 +4,11 @@ FastAPI application for exploring loan eligibility across five INR loan products
 
 Built by **Mohd Amir Ali**. Product concept: [Why loan rejections feel like a black box](https://techwithamir.com/blog/credibiliti-ai-transparent-secure-loan-eligibility).
 
+## Open the release on macOS
+
+1. Double-click **Start-Credibiliti.command** and keep its Terminal window open.
+2. Double-click **Open Credibiliti-AI.webloc** to open the running app. If the server is already running, start here.
+
 ## Explore v3.0.0
 
 **My workspace** lets a borrower create a username and password, sign in, save and name an assessment, reopen its original inputs and policy result, and keep private PDFs. Saving is explicit. Each report has a bookmarkable link that requires the owning client account. Saved entries show their date, principal and policy outcome. The guest calculator and fictional cases remain available.
@@ -118,7 +123,7 @@ Description: **Explainable loan eligibility API with transparent policy checks, 
 
 Topics: `explainable-ai`, `xai`, `fintech`, `fastapi`, `python`, `loan-eligibility`, `counterfactual-explanations`, `responsible-ai`
 
-FastAPI serves the v3.0.0 website from `web/` and calculates product decisions in `backend/products.py` using shared payment arithmetic in `backend/engine.py`. The root-level `index.html`, `app.js`, `styles.css` and `engine/` belong to the earlier standalone prototype. To use v3.0.0, start the API and open its root URL.
+FastAPI serves the v3.0.0 website from `web/` and calculates product decisions in `backend/products.py` using shared payment arithmetic in `backend/engine.py`. The earlier standalone prototype is available in the Git history. To use v3.0.0, start the API and open its root URL.
 
 GitHub stores and tests the source. A backend-capable host runs the API and website. GitHub Pages alone cannot run this Python service. No live endpoint has been published as part of this delivery.
 

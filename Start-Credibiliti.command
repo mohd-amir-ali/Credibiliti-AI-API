@@ -6,7 +6,7 @@ if command -v uv >/dev/null 2>&1; then
 else
   if [[ ! -x .venv/bin/python ]]; then
     runtime=""
-    for candidate in python3.12 python3.13; do
+    for candidate in python3.12 python3.13 "$HOME/.local/bin/python3.12" "$HOME/.local/bin/python3.13"; do
       if command -v "$candidate" >/dev/null 2>&1; then runtime="$candidate"; break; fi
     done
     if [[ -z "$runtime" ]]; then

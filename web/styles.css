@@ -300,3 +300,5 @@ body { background: var(--bg); }
   .file-card:first-child,.file-card:last-child { transform: none; }
 }
 @media print { #report-compare { display: none; } }
+
+#release-app:not([hidden]) { display: contents; }

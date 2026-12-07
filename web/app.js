@@ -1,4 +1,6 @@
 "use strict";
+document.getElementById("local-start").hidden = true;
+document.getElementById("release-app").hidden = false;
 const $ = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:2}).format(value);
 let baseline = null, report = null, revision = 0, scenarioRevision = 0;
