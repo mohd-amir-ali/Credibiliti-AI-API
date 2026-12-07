@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!backend/
+!backend/*.py
+!web/
+!web/*.html
+!web/*.css
+!web/*.js
+!backend/card_model.json
+!backend/mortgage_model.json
+!web/*.svg
+!web/*.ttf
+!web/font-license.txt
+!web/space-grotesk-license.txt

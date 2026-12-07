@@ -1,0 +1,17 @@
+{
+  "name": "credibiliti-ai-api-interface-tests",
+  "version": "3.0.0",
+  "private": true,
+  "description": "DOM regression tests for the API-connected Credibiliti interface",
+  "scripts": {
+    "test": "node --check web/app.js && node --check web/workspace.js && node --check web/product-page.js && node --check web/planning.js && node tests/interface.cjs",
+    "test:journeys": "node tests/journeys.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.0",
+    "playwright-core": "1.65.2"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}

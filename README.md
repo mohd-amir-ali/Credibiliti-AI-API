@@ -1,92 +1,135 @@
-# Credibiliti-AI: Smart, Private Loan Eligibility & Instant Approval System
+# Credibiliti-AI-API
 
-[![Launch Credibiliti-AI](https://img.shields.io/badge/Launch_App-Credibiliti--AI-000000?style=for-the-badge&logoColor=14B8A6)](https://mohd-amir-ali.github.io/Credibiliti-AI/)
-[![Regulatory Framework](https://img.shields.io/badge/Framework-RBI_Fair_Practices_%26_Basel_III-14B8A6?style=for-the-badge)](./engine/credibiliti_engine.py)
-[![Explainable AI](https://img.shields.io/badge/Explainability-SHAP_%26_Counterfactual_Recourse-E5A93C?style=for-the-badge)](https://mohd-amir-ali.github.io/Credibiliti-AI/)
-[![Author](https://img.shields.io/badge/Built_by-techwithamir.com-0B111C?style=for-the-badge)](https://techwithamir.com)
+FastAPI application for exploring loan eligibility across five INR loan products. Clients can inspect the rules behind an outcome, compare lender offers and save assessments. Bank reviewers can annotate fictional cases. A separate Model lab explains predictions from a US mortgage research model.
 
-**Credibiliti-AI** is a dual-portal credit underwriting and loan eligibility platform designed to solve a core tension in modern digital lending: how borrowers can verify their creditworthiness and receive actionable loan decisions without exposing sensitive personal identifiers to unnecessary data harvesting or demographic bias.
+Built by **Mohd Amir Ali**. Product concept: [Why loan rejections feel like a black box](https://techwithamir.com/blog/credibiliti-ai-transparent-secure-loan-eligibility).
 
-The system separates the lending workflow into a **Client Workspace** (for private eligibility checks, credit scale conversion, and loan restructuring) and a **Bank Underwriter Console** (for institutional risk assessment under Basel III and Reserve Bank of India Fair Practices guidelines).
+## Explore v3.0.0
 
----
+**My workspace** lets a borrower create a username and password, sign in, save and name an assessment, reopen its original inputs and policy result, and keep private PDFs. Saving is explicit. Each report has a bookmarkable link that requires the owning client account. Saved entries show their date, principal and policy outcome. The guest calculator and fictional cases remain available.
 
-## Core Concept & Problem Statement
+**Model lab** estimates whether a US mortgage will reach 90 days past due in its first 24 payment months. A logistic regression trained on Freddie Mac’s 2018 and 2019 samples explains each estimate with exact SHAP values. The lab shows how predictions compared with observed outcomes for 2022 mortgages. INR affordability assessments use the example policy. [Model card and reproduction instructions](docs/MODEL_CARD.md)
 
-Traditional loan origination pipelines require applicants to surrender raw Permanent Account Numbers (PAN), bank account details, employer records, and full bureau histories before knowing whether they even qualify for a facility. This creates three structural problems:
+**Assessment** opens five INR products. Pick a loan, enter the relevant figures, then choose **Review my figures**. The review displays the inputs and funding amount. Only **Complete policy assessment** reveals loan status. Editing a request requires a fresh review. Guest drafts stay in memory for the current page session.
 
-1. **Over-Collection of Sensitive KYC Data:** Early-stage eligibility checks expose raw financial identifiers across multiple intermediaries before a sanction is ever issued.
-2. **Opaque "Black-Box" Rejections:** Borrowers who are declined rarely receive quantitative feedback on which risk factor caused the rejection or how to fix it.
-3. **Subjective & Biased Underwriting:** When human underwriters inspect raw identity markers alongside financial ratios, unconscious demographic or employer-tier bias can influence credit decisions.
+| Product | What the illustrative policy evaluates |
+| --- | --- |
+| Education | Course funding, payer income and obligations, study and grace periods, interest paid monthly or added to the repayment balance |
+| Personal | Monthly affordability, score, tenure, utilization and late payments |
+| Home | Household affordability, financing share and a two-percentage-point rate-rise scenario |
+| Vehicle | On-road price, down payment, financing share and monthly affordability |
+| Business | Working capital, expansion or equipment funded with a term loan, tested against weaker-month operating cash and existing debt |
 
-**Credibiliti-AI** addresses these challenges by combining cryptographic selective disclosure with transparent, formula-driven risk modeling.
+The API returns **Approved** when the original figures pass, **Conditional** when a tested alternative passes, or **Declined** when none of the evaluated options passes. An incomplete request returns validation feedback without a loan status. These are self-reported policy simulations. The US mortgage research model remains in the Model lab.
 
----
+The sign-in gateway offers client and practice bank roles. Clients save encrypted assessment snapshots and private PDFs. Reviewers track completed fictional cases. The public case gallery, reviewer queue and assessment form use the same v3 decision function. [Policy assumptions and API examples](docs/PRODUCT_POLICIES.md)
 
-## Ethical AI & Privacy Architecture
+A conditional report lets the client compare cash due, monthly payments, estimated payoff month and total interest, then apply an option to a fresh review. Education reports break payment responsibilities into study, grace and repayment. Editing a saved report can create a linked version with a comparison to the previous result.
 
-### 1. Selective Zero-Knowledge KYC Shield
-Rather than hiding everything (which would make a pre-approval letter unusable at a bank) or exposing everything (which compromises borrower privacy), Credibiliti-AI implements **Selective Disclosure**:
-* **Verified Legal Name Retained:** The applicant's legal name remains visible on the generated passkey and pre-approval letter so the receiving institution can bind the sanction to a real legal entity.
-* **Cryptographic Masking of Sensitive Identifiers:** PAN / National ID (`ZK-KYC-...`), Salary Account and IFSC (`ZK-ACC-...`), Employer records (`ZK-EMP-...`), and raw bureau files are converted into deterministic SHA-256 commitments before reaching the underwriter queue.
-* **Boolean Policy Predicates:** Instead of viewing raw personal files, the bank desk verifies four cryptographic policy predicates (`Credit Score Threshold`, `Post-Loan FOIR <= 42%`, `Revolving Utilization <= 45%`, and `Tenure / Collateral Stability`).
+The bank overview introduces the deciding rules and offers signed-in reviewers their next unreviewed fictional case. The Model lab includes a worked US mortgage. The interactive API documentation includes a parent-supported education walkthrough and an incomplete request to test validation.
 
-### 2. Algorithmic Fairness & Bias Prevention
-Underwriting decisions in Credibiliti-AI rely strictly on cash-flow serviceability, collateral coverage, and repayment history. By blinding raw account numbers, PAN strings, and corporate hierarchy metadata during risk scoring, the engine evaluates every applicant on identical mathematical criteria.
+## Loan planning and developer tools
 
-### 3. Explainable Decisions & Right to Recourse (SHAP + Counterfactuals)
-In line with ethical AI principles and RBI Fair Practices guidelines on transparent credit communication, no applicant receives an unexplained rejection:
-* **7-Factor SHAP Attribution:** Both the borrower and the bank underwriter can inspect the exact positive or negative log-odds contribution of seven risk drivers: Credit Score (Global Bureau `300-850` or Indian CIBIL `300-900`), Post-Loan FOIR/DTI, Revolving Credit Utilization, Collateral & LTV Security, Employment Tenure, 24-Month Delinquency Record, and Loan-to-Income (LTI) Multiple.
-* **Actionable Counterfactual Approval Boosters:** When an application falls into a `CONDITIONAL` or `DECLINED` tier, the engine calculates three concrete restructuring paths (Tenure Extension & Collateral Shield, Principal Right-Sizing, or Revolving Debt Consolidation) that show the borrower the exact adjustments required to reach a Tier-1 approval.
+Open **Loan planner** in the footer to work backwards from a monthly payment or compare semester draws. Complete a product assessment to compare two lender offers, test your household or business cash reserve, or preview a redacted report. Planning inputs are temporary. Downloading a redacted report exports only the sections visible in its preview.
 
----
+| API route (POST) | Calculation |
+| --- | --- |
+| `/v3/planning/reverse-budget` | Maximum repayment principal for a regular EMI, rate and term. Funding gap is measured against the entered target. |
+| `/v3/planning/semester-draws` | Simple interest from the start of each draw month through grace. Compares paying that interest monthly with adding it once to the repayment balance. |
+| `/v3/planning/compare-offers` | Two confirmed quotes for one project. Both methods of collecting fees count each fee once. Total project cost includes contribution, principal, interest and fees. |
+| `/v3/planning/cash-flow` | Regular repayment months under a temporary income shock. Essentials, existing debts, EMI and the requested monthly cushion reduce the available reserve. |
 
-## Quantitative Risk Engine (Basel III & RBI Serviceability)
+The **API builder** uses the same catalogue and endpoints as the assessment editor. Each rule reports its stable ID, observed value, operator, threshold, unit, revision and effective date. Old report snapshots retain their original evidence. A signed-in bank reviewer can record private, encrypted rule notes against a fictional case and mark it as needing clarification.
 
-Both the browser engine (`app.js`) and the standalone Python verification script (`engine/credibiliti_engine.py`) compute institutional credit metrics in Indian Rupees (`₹`):
+Set a separate secret in `CREDIBILITI_METRICS_KEY` to read `GET /ops/metrics` with the `X-Metrics-Key` header. Counts, HTTP status, average latency and validation field counts cover the assessment and planning endpoints in the current worker since startup. With multiple workers each returns its own counters.
 
-* **Equated Monthly Installment (EMI) & Post-Loan FOIR:** Calculates monthly debt service obligations and checks whether total post-loan fixed obligations remain within the 42.0% Fixed Obligation to Income Ratio (FOIR) benchmark.
-* **12-Month Probability of Default (PD %):** Derived from a calibrated logistic risk index across the seven credit and serviceability factors.
-* **Loss Given Default (LGD %) & Expected Credit Loss (ECL):** Adjusts loss severity based on pledged collateral coverage (`EAD * PD * LGD = ECL`) so underwriters can measure exact capital reserve impact before issuing a sanction seal.
-* **Global Bureau & CIBIL Scale Interoperability:** Supports real-time conversion between the standard Global Credit Bureau scale (`300-850`) and the Indian CIBIL scale (`300-900`).
+## Run locally
 
----
+Python 3.12 or 3.13 is required. With [uv](https://docs.astral.sh/uv/):
 
-## Repository Structure
-
-```text
-Credibiliti-AI/
-├── index.html                  # Client Workspace & Bank Underwriter Console interface
-├── styles.css                  # Application layout and print/PDF stylesheet
-├── app.js                      # Basel III risk engine, ZK masking, SHAP & counterfactual logic
-├── engine/
-│   ├── credibiliti_engine.py   # Standalone Python CLI verification engine
-│   └── requirements.txt        # Python environment specification (standard library)
-├── .gitignore                  # Git ignore rules for local environment files
-└── README.md                   # Project documentation
+```sh
+uv sync --frozen
+uv run --frozen uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
----
+Alternatively:
 
-## Quick Start
-
-Run the web application locally:
-
-```bash
-python3 -m http.server 8080
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install --require-hashes -r requirements.txt
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
-Then open `http://localhost:8080` in your browser.
+On macOS, `Start-Credibiliti.command` provides a double-click launcher after a compatible Python or uv installation. It opens a server process; open the displayed address in your browser. Directly opening the HTML file will not run the API.
 
-To run the standalone Python risk verification engine from the terminal:
+| Address | Purpose |
+| --- | --- |
+| `http://127.0.0.1:8000/` | Interactive website |
+| `http://127.0.0.1:8000/docs` | Interactive API documentation |
+| `http://127.0.0.1:8000/openapi.json` | Machine-readable API contract |
+| `http://127.0.0.1:8000/health` | Availability and access mode |
 
-```bash
-python3 engine/credibiliti_engine.py
+The local launcher binds to loopback. For accounts on a remote device, serve the app over HTTPS with production cookie settings. On macOS, private data defaults to `~/Library/Application Support/Credibiliti-AI-API/`. Preserve both the database and its encryption key across restarts. See [storage and deployment](docs/DEPLOYMENT.md).
+
+## API example
+
+```sh
+curl -fsS http://127.0.0.1:8000/v3/products |
+  python3 -c 'import json, sys; print(json.dumps(next(p["example"] for p in json.load(sys.stdin) if p["id"] == "vehicle")))' |
+  curl -fsS http://127.0.0.1:8000/v3/assessments/review -H 'Content-Type: application/json' --data-binary @-
 ```
 
----
+This example reviews a vehicle loan against the running local API and returns its financed principal, policy ID and review stage. The [API builder](http://127.0.0.1:8000/#builder) also lets you confirm the figures and request a full assessment. The following endpoints support the original personal-loan workflow.
 
-## Author
+| Endpoint | Method | Use |
+| --- | --- | --- |
+| `/health` | GET | Health and whether a key is required |
+| `/v1/policy` | GET | Inspect the versioned example policy |
+| `/v1/emi` | POST | EMI, total repayment and total interest |
+| `/v1/eligibility` | POST | Assessment and explanations |
+| `/v1/scenarios` | POST | Re-evaluate financial alternatives |
 
-**Mohd Amir Ali**  
-Portfolio: [techwithamir.com](https://techwithamir.com)
+Scenarios take an `application` containing the eligibility request. Optional `reduced_monthly_debt_inr` must be lower than current obligations. Optional co-applicant income and debt must be supplied together. Credit scores and historical delinquencies cannot be overridden through this endpoint.
+
+Account operations are under `/v2/auth/`. Registration and login accept an optional `role` of `client` (default) or `bank`. Usernames are unique across roles. A bank account is a self-registered practice identity for fictional cases. Its review state uses `/v2/bank/reviews`. Clients name a saved assessment with `PUT /v2/assessments/{id}/name`. Private assessment and PDF collections are under `/v2/assessments` and `/v2/documents`. Clients use the session cookie and send `X-Credibiliti-Request: workspace` on mutations. A configured deployment API key applies in addition. `POST /v2/research/mortgage/explain` accepts `orig_credit_score`, `dti_pct`, and `ltv_pct` as whole numbers. The historical credit-card endpoint remains available at `POST /v2/research/explain`.
+
+Eligibility and model-lab requests do not create records. Saving an assessment stores its input and the server-calculated result. Uploading stores the selected PDF. Account holders can delete records from My workspace. Host logs, backups, retention and key management are deployment responsibilities.
+
+## Verification
+
+```sh
+uv run --frozen pytest -q
+uv run --frozen pip-audit -r requirements.txt --disable-pip --no-deps
+npm ci --ignore-scripts
+npm test
+# Browser journeys require Google Chrome.
+npm run test:journeys
+```
+
+`uv.lock` pins the Python environment. `requirements.txt` is the production-only, hash-locked export. After an intentional dependency update, regenerate it with `uv export --frozen --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt`.
+
+The Node dependencies support interface tests only; production has no Node build step. GitHub Actions runs tests, a dependency audit and a Docker build. See [validation notes](docs/VALIDATION.md) for what was actually tested for this delivery.
+
+## GitHub and deployment
+
+Repository name: **Credibiliti-AI-API**
+
+Description: **Explainable loan eligibility API with transparent policy checks, realistic what-if scenarios and a privacy-conscious web interface.**
+
+Topics: `explainable-ai`, `xai`, `fintech`, `fastapi`, `python`, `loan-eligibility`, `counterfactual-explanations`, `responsible-ai`
+
+FastAPI serves the v3.0.0 website from `web/` and calculates product decisions in `backend/products.py` using shared payment arithmetic in `backend/engine.py`. The root-level `index.html`, `app.js`, `styles.css` and `engine/` belong to the earlier standalone prototype. To use v3.0.0, start the API and open its root URL.
+
+GitHub stores and tests the source. A backend-capable host runs the API and website. GitHub Pages alone cannot run this Python service. No live endpoint has been published as part of this delivery.
+
+See [deployment instructions](docs/DEPLOYMENT.md), [explanation and policy notes](docs/MODEL_CARD.md), and [security boundaries](docs/SECURITY.md).
+
+## Project layout
+
+- `backend/`: validated contracts, policy engine and HTTP application.
+- `web/`: API-connected interface with no duplicated eligibility engine.
+- `tests/`: calculation, endpoint, security and interface regression checks.
+- `docs/`: policy interpretation, security, deployment and verification.
+- `.github/workflows/`: automated checks.
+
+Copyright Mohd Amir Ali. Third-party dataset attribution and license details appear in the model card.

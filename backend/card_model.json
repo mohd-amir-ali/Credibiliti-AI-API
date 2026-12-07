@@ -1,0 +1,26 @@
+{
+  "id": "uci350-delay-logit-v1",
+  "features": [
+    "latest_delay",
+    "previous_delay",
+    "older_delayed_months"
+  ],
+  "intercept": -1.9026123106910136,
+  "weights": [
+    0.9620406078247661,
+    0.06005219548277177,
+    0.3218441883293249
+  ],
+  "training_means": [
+    0.3474583333333333,
+    0.311,
+    0.46275
+  ],
+  "source_sha256": "45bcf4df62ff2e237a74eb155cabfb4bbbc171219a0637daef44fdad07503dd0",
+  "train_rows": 24000,
+  "test_rows": 6000,
+  "test_positives": 1277,
+  "roc_auc": 0.7314098471118277,
+  "brier_score": 0.13756006523840544,
+  "constant_brier_score": 0.16764468229166668
+}

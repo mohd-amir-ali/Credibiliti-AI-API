@@ -16,3 +16,26 @@ env/
 # Private Local Developer & Interview Handbook (Local Only)
 Project_Tutorial_Guide.html
 PROJECT_GUIDE_AND_TUTORIAL.md
+
+# API development, dependencies and test artifacts
+.pytest_cache/
+*.pyc
+.env.*
+!.env.example
+*.log
+*.zip
+*.sqlite*
+node_modules/
+playwright-report/
+test-results/
+
+# Private borrower data and local encryption key
+.credibiliti-data/
+
+# Local storage keys and extracted training inputs
+local.key
+sample_orig_*.txt
+sample_perf_*.txt
+sample_svcg_*.txt
+historical_data_*.txt
+data.csv

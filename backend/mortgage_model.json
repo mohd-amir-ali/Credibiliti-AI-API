@@ -1,0 +1,117 @@
+{
+  "training_evaluation": {
+    "classification": {
+      "threshold": 0.5,
+      "rows": 95309,
+      "events": 3426,
+      "true_positives": 0,
+      "false_positives": 0,
+      "true_negatives": 91883,
+      "false_negatives": 3426,
+      "accuracy": 0.9640537619742102,
+      "no_event_accuracy": 0.9640537619742102,
+      "recall": 0.0
+    },
+    "roc_auc": 0.7113373718076287,
+    "brier_score": 0.03392129197552591,
+    "calibration": {
+      "rows": 95309,
+      "observed": 0.0359462380257898,
+      "predicted": 0.03594623802578964
+    }
+  },
+  "id": "freddie-mac-sflld-24m-logit-v1",
+  "features": [
+    "orig_credit_score",
+    "dti_pct",
+    "ltv_pct"
+  ],
+  "target": "90_plus_days_delinquent_first_24_payment_months",
+  "intercept": 3.2766895628994663,
+  "weights": [
+    -0.012839762762552758,
+    0.04106980639652298,
+    0.017008485914907317
+  ],
+  "training_means": [
+    748.0543180602042,
+    35.56415448698444,
+    75.85626750883966
+  ],
+  "training_event_rate": 0.0359462380257898,
+  "train_rows": 95309,
+  "test_rows": 49177,
+  "vintages": {
+    "2018": {
+      "originations": 50000,
+      "excluded_features": 529,
+      "events": 1204,
+      "excluded_followup": 2635,
+      "included": 46836,
+      "archive_sha256": "436616d0e628b85572fbaba144b2ce2c26e92cee6940116f9ebaf1e611aeb284"
+    },
+    "2019": {
+      "originations": 50000,
+      "excluded_features": 50,
+      "events": 2222,
+      "excluded_followup": 1477,
+      "included": 48473,
+      "archive_sha256": "e943fe71352c414a3efd8b039a78689af0ffd422ab7a8e23423f5957918b9707"
+    },
+    "2022": {
+      "originations": 50000,
+      "excluded_features": 16,
+      "events": 884,
+      "excluded_followup": 807,
+      "included": 49177,
+      "archive_sha256": "53055dcb1f49bde3263ec371d5051b4ad1ca7fb8c102a4a12279178da4c10bb1"
+    }
+  },
+  "classification": {
+    "threshold": 0.5,
+    "rows": 49177,
+    "events": 884,
+    "true_positives": 0,
+    "false_positives": 0,
+    "true_negatives": 48293,
+    "false_negatives": 884,
+    "accuracy": 0.9820241169652479,
+    "no_event_accuracy": 0.9820241169652479,
+    "recall": 0.0
+  },
+  "roc_auc": 0.7673478319042893,
+  "brier_score": 0.017780725661429367,
+  "baseline_brier": 0.01797568432237685,
+  "calibration": {
+    "rows": 49177,
+    "observed": 0.01797588303475202,
+    "predicted": 0.03803314748940435
+  },
+  "risk_quintiles": [
+    {
+      "rows": 9835,
+      "observed": 0.002541942043721403,
+      "predicted": 0.009988076607848388
+    },
+    {
+      "rows": 9835,
+      "observed": 0.0056939501779359435,
+      "predicted": 0.019984861223227676
+    },
+    {
+      "rows": 9836,
+      "observed": 0.00955673037820252,
+      "predicted": 0.030772444626221345
+    },
+    {
+      "rows": 9835,
+      "observed": 0.022165734621250637,
+      "predicted": 0.046584184008520144
+    },
+    {
+      "rows": 9836,
+      "observed": 0.04991866612444083,
+      "predicted": 0.08283235415316144
+    }
+  ]
+}

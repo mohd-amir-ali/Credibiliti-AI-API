@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="next" viewBox="0 0 24 24"><path d="m5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9M9 5H5v14h14v-4"/></symbol>
+  <symbol id="approved" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="conditional" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9Zm0 5v5m0 2v1"/></symbol>
+  <symbol id="declined" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M12 11v6m0-10v1"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+  <symbol id="ledger" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h2m3 0h3m-8 5h8"/></symbol>
+  <symbol id="bank" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3Zm2 12h14M7 10v7m5-7v7m5-7v7"/></symbol>
+  <symbol id="growth" viewBox="0 0 24 24"><path d="M4 19h16M6 15l5-5 3 2 5-7"/></symbol>
+  <symbol id="education" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 3v4c3 4 9 4 12 0v-4m3-2v7"/></symbol>
+  <symbol id="personal" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v11h14V10m-9 11v-7h4v7"/></symbol>
+  <symbol id="vehicle" viewBox="0 0 24 24"><path d="m3 13 2-6h13l3 6v5H3Zm0 0h18M6 18v2m12-2v2M6 15h2m8 0h2"/></symbol>
+</svg>
