@@ -1,140 +1,171 @@
-# Credibiliti-AI-API
+<div align="center">
+  <img src="web/crest.svg" alt="Credibiliti-AI-API" width="84" height="84" />
 
-FastAPI application for exploring loan eligibility across five INR loan products. Clients can inspect the rules behind an outcome, compare lender offers and save assessments. Bank reviewers can annotate fictional cases. A separate Model lab explains predictions from a US mortgage research model.
+  <h1>Credibiliti-AI-API</h1>
 
-Built by **Mohd Amir Ali**. Product concept: [Why loan rejections feel like a black box](https://techwithamir.com/blog/credibiliti-ai-transparent-secure-loan-eligibility).
+  <p>
+    <strong>Explainable Loan Eligibility API, Counterfactual Policy Engine &amp; Encrypted Credit Workspace (v3.0.0)</strong>
+  </p>
 
-## Open the release on macOS
+  <p>
+    A production-structured FastAPI backend and privacy-conscious web application separating deterministic INR loan affordability policies across five products from an out-of-time validated Model Lab powered by exact interventional SHAP.
+  </p>
 
-1. Double-click **Start-Credibiliti.command** and keep its Terminal window open.
-2. Double-click **Open Credibiliti-AI.webloc** to open the running app. If the server is already running, start here.
+  <p>
+    <a href="https://credibiliti-ai-api.onrender.com/">
+      <img src="https://img.shields.io/badge/LIVE_DEMO-Launch_App-0B1418?style=for-the-badge&logo=googlechrome&logoColor=2DD4BF" alt="Launch Live App" />
+    </a>
+    <a href="https://credibiliti-ai-api.onrender.com/docs">
+      <img src="https://img.shields.io/badge/API_DOCS-Open_Swagger-14B8A6?style=for-the-badge&logo=fastapi&logoColor=0B1418" alt="Open Swagger API Docs" />
+    </a>
+    <a href="https://credibiliti-ai-api.onrender.com/openapi.json">
+      <img src="https://img.shields.io/badge/CONTRACT-OpenAPI_JSON-1E293B?style=for-the-badge&logo=openapiinitiative&logoColor=FFFFFF" alt="OpenAPI Contract" />
+    </a>
+    <a href="https://techwithamir.com/blog/credibiliti-ai-transparent-secure-loan-eligibility">
+      <img src="https://img.shields.io/badge/ESSAY-Product_Story-0F766E?style=for-the-badge&logo=readthedocs&logoColor=FFFFFF" alt="Read Product Essay" />
+    </a>
+  </p>
 
-## Explore v3.0.0
+  <p>
+    <a href="https://github.com/mohd-amir-ali/Credibiliti-AI-API/actions/workflows/checks.yml">
+      <img src="https://github.com/mohd-amir-ali/Credibiliti-AI-API/actions/workflows/checks.yml/badge.svg" alt="API and interface checks" />
+    </a>
+    <img src="https://img.shields.io/badge/Release-v3.0.0-0B1418?style=flat-square" alt="Version 3.0.0" />
+    <img src="https://img.shields.io/badge/Stack-Python_3.12_%2B_FastAPI-14B8A6?style=flat-square" alt="Python 3.12 FastAPI" />
+    <img src="https://img.shields.io/badge/Verified-73_Pytest_%2B_Chrome_E2E_%2B_Docker-2E7D32?style=flat-square" alt="Verified Suite" />
+    <img src="https://img.shields.io/badge/Model_Lab-Freddie_Mac_%2B_UCI_SHAP-0F766E?style=flat-square" alt="Model Lab" />
+  </p>
+</div>
 
-**My workspace** lets a borrower create a username and password, sign in, save and name an assessment, reopen its original inputs and policy result, and keep private PDFs. Saving is explicit. Each report has a bookmarkable link that requires the owning client account. Saved entries show their date, principal and policy outcome. The guest calculator and fictional cases remain available.
+> **Live Demo Note:** The public demo runs on Render's free tier and may take 30 to 50 seconds to wake up on the first visit after inactivity. All live assessments are self-reported policy simulations for demonstration and developer evaluation.
 
-**Model lab** estimates whether a US mortgage will reach 90 days past due in its first 24 payment months. A logistic regression trained on Freddie Mac’s 2018 and 2019 samples explains each estimate with exact SHAP values. The lab shows how predictions compared with observed outcomes for 2022 mortgages. INR affordability assessments use the example policy. [Model card, FinTech model limitations and reproduction instructions](docs/MODEL_CARD.md)
+## Product Concept & Vision
 
-**Assessment** opens five INR products. Pick a loan, enter the relevant figures, then choose **Review my figures**. The review displays the inputs and funding amount. Only **Complete policy assessment** reveals loan status. Editing a request requires a fresh review. Guest drafts stay in memory for the current page session.
+Loan applications frequently feel like a black box. A borrower submits income, obligations, and requested terms, only to receive a bare "Declined" banner with no visibility into which rule failed, how close they were to qualifying, or what realistic adjustment would make the loan viable. Meanwhile, early-generation FinTech widgets often mix opaque statistical risk scores with affordability rules, collect unnecessary personal identifiers upfront, and force completely different products (such as Education, Home, and Business loans) through one generic calculator.
 
-| Product | What the illustrative policy evaluates |
-| --- | --- |
-| Education | Course funding, payer income and obligations, study and grace periods, interest paid monthly or added to the repayment balance |
-| Personal | Monthly affordability, score, tenure, utilization and late payments |
-| Home | Household affordability, financing share and a two-percentage-point rate-rise scenario |
-| Vehicle | On-road price, down payment, financing share and monthly affordability |
-| Business | Working capital, expansion or equipment funded with a term loan, tested against weaker-month operating cash and existing debt |
+**Credibiliti-AI-API (v3.0.0)** rethinks credit pre-qualification as an auditable, privacy-first API platform built around two strict principles:
+1. **Deterministic Policy Transparency:** Every INR loan assessment runs through versioned, human-readable rules where each check reports its stable `rule_id`, observed value, operator, threshold, revision, and effective date. Borrowers review their figures explicitly before revealing a decision (`Approved`, `Conditional`, or `Declined`), and conditional outcomes compute exact, feasible alternatives without ever suggesting impossible changes to past credit history.
+2. **Strict Separation of Policy from Empirical Research:** Statistical default prediction lives in a dedicated **Model Lab** (`research_only: true`), trained on real Freddie Mac US mortgage samples and UCI credit-card records and explained with exact closed-form SHAP values. Research probabilities never silently approve or reject a borrower's policy assessment.
 
-The API returns **Approved** when the original figures pass, **Conditional** when a tested alternative passes, or **Declined** when none of the evaluated options passes. An incomplete request returns validation feedback without a loan status. These are self-reported policy simulations. The US mortgage research model remains in the Model lab.
+Built by **Mohd Amir Ali**. Read the full product story: [Why loan rejections feel like a black box](https://techwithamir.com/blog/credibiliti-ai-transparent-secure-loan-eligibility).
 
-The sign-in gateway offers client and practice bank roles. Clients save encrypted assessment snapshots and private PDFs. Reviewers track completed fictional cases. The public case gallery, reviewer queue and assessment form use the same v3 decision function. [Policy assumptions and API examples](docs/PRODUCT_POLICIES.md)
+## How Credibiliti-AI-API Differs from Native FinTech Models
 
-A conditional report lets the client compare cash due, monthly payments, estimated payoff month and total interest, then apply an option to a fresh review. Education reports break payment responsibilities into study, grace and repayment. Editing a saved report can create a linked version with a comparison to the previous result.
+Traditional lending scorecards and native FinTech credit engines suffer from recurring architectural weaknesses that Credibiliti-AI-API v3.0.0 addresses directly:
 
-The bank overview introduces the deciding rules and offers signed-in reviewers their next unreviewed fictional case. The Model lab includes a worked US mortgage. The interactive API documentation includes a parent-supported education walkthrough and an incomplete request to test validation.
+| Limitation in Native / Earlier FinTech Models | How Credibiliti-AI-API v3.0.0 Solves It |
+| :--- | :--- |
+| **Opaque black-box ensembles & unstable post-hoc explanations** | Replaces approximate sampling explainers (LIME / KernelSHAP) with deterministic versioned policy rules for eligibility and exact closed-form interventional SHAP in the Model Lab (zero sampling noise). |
+| **Blending statistical default risk with affordability rules** | Enforces strict API separation between `/v3/assessments/*` (deterministic INR product policies) and `/v2/research/*` (historical default risk research, never mixed into loan outcomes). |
+| **Unrealistic "what-if" recourse suggestions** | Locks immutable credit history (credit score, late payments, utilization, employment tenure) and searches only controllable levers (principal, confirmed extra cash, repayment term) verified through the exact same policy engine. |
+| **Hidden calibration drift across economic cycles** | Evaluates the Freddie Mac mortgage model strictly out-of-time on the 2022 vintage (`49,177` loans) and publishes ROC-AUC (`0.7673`), Brier score (`0.01778`), and quintile calibration tables before a user submits any profile. |
+| **One-size-fits-all DTI & low-rate rounding drift** | Uses numerically stable fixed-rate amortization (`log1p`/`expm1`) on unrounded inputs and models five distinct product structures, including Home +2% rate-rise stress testing, Business weak-month cash coverage, and Education study/grace interest capitalization. |
+| **Upfront identity over-collection & plain browser storage** | Rejects unexpected identity fields via strict Pydantic schemas, excludes demographics from training, encrypts saved assessments and PDFs at rest with Fernet in SQLite, and enforces `Secure`/`HttpOnly` cookies plus same-origin CSRF headers. |
 
-## Loan planning and developer tools
+For the complete technical root-cause analysis and remaining v3.0.0 boundaries, see [Model Card & FinTech Limitations](docs/MODEL_CARD.md).
 
-Open **Loan planner** in the footer to work backwards from a monthly payment or compare semester draws. Complete a product assessment to compare two lender offers, test your household or business cash reserve, or preview a redacted report. Planning inputs are temporary. Downloading a redacted report exports only the sections visible in its preview.
+## How Each Module Works
 
-| API route (POST) | Calculation |
-| --- | --- |
-| `/v3/planning/reverse-budget` | Maximum repayment principal for a regular EMI, rate and term. Funding gap is measured against the entered target. |
-| `/v3/planning/semester-draws` | Simple interest from the start of each draw month through grace. Compares paying that interest monthly with adding it once to the repayment balance. |
-| `/v3/planning/compare-offers` | Two confirmed quotes for one project. Both methods of collecting fees count each fee once. Total project cost includes contribution, principal, interest and fees. |
-| `/v3/planning/cash-flow` | Regular repayment months under a temporary income shock. Essentials, existing debts, EMI and the requested monthly cushion reduce the available reserve. |
+### 1. Five INR Loan Products (`/v3/assessments/review` & `/complete`)
+Borrowers select a product, enter their figures, and click **Review my figures** to inspect the financed principal and summary before clicking **Complete policy assessment** to reveal loan status. Any edit requires a fresh review.
 
-The **API builder** uses the same catalogue and endpoints as the assessment editor. Each rule reports its stable ID, observed value, operator, threshold, unit, revision and effective date. Old report snapshots retain their original evidence. A signed-in bank reviewer can record private, encrypted rule notes against a fictional case and mark it as needing clarification.
+| Product | What the Illustrative Policy Evaluates |
+| :--- | :--- |
+| **Education** | Course funding (cost minus scholarship and family contribution), payer income and obligations (student, parent/guardian, or both), study and grace periods, and monthly vs. capitalized study interest. |
+| **Personal** | Monthly affordability (FOIR), reported credit score, employment/business tenure, revolving utilization, and 24-month late payments. |
+| **Home** | Household affordability, property financing share, and a +2 percentage-point interest-rate rise stress scenario. |
+| **Vehicle** | On-road vehicle price, down payment, maximum financing share, and monthly affordability. |
+| **Business** | Equipment, expansion, or working-capital term finance tested against weaker-month operating cash flow and existing business debt coverage. |
 
-Set a separate secret in `CREDIBILITI_METRICS_KEY` to read `GET /ops/metrics` with the `X-Metrics-Key` header. Counts, HTTP status, average latency and validation field counts cover the assessment and planning endpoints in the current worker since startup. With multiple workers each returns its own counters.
+When an assessment is **Conditional**, clients can compare cash due, monthly EMI, payoff month, and total interest across feasible alternatives (ranked by `smallest_change`, `lowest_payment`, or `lowest_interest`) and apply any option directly into a fresh review.
 
-## Run locally
+### 2. My Workspace & Practice Bank Review (`/v2/auth/*`, `/v2/assessments`, `/v2/bank/*`)
+- **Client Workspace:** Borrowers can register a username and password, explicitly save and name assessments, create linked revised versions with a side-by-side status comparison (for example `Conditional -> Approved`), open bookmarkable owner-only report links, and store private PDFs encrypted at rest.
+- **Practice Bank Reviewer:** Reviewers sign in to inspect fictional completed cases rendered through the exact same v3 decision engine, record private encrypted rule notes, mark cases as reviewed or needing clarification, and resume their next unreviewed case.
 
-Python 3.12 or 3.13 is required. With [uv](https://docs.astral.sh/uv/):
+### 3. Model Lab (`/v2/research/mortgage/explain` & `/v2/research/explain`)
+- **US Mortgage Model (`freddie-mac-sflld-24m-logit-v1`):** Estimates 24-month 90-day delinquency risk using origination credit score, DTI, and LTV. Trained on `95,309` Freddie Mac 2018-2019 loans and evaluated out-of-time on `49,177` 2022 loans (`0.7673` ROC-AUC, `0.01778` Brier score vs. `0.01798` baseline), displaying exact SHAP log-odds contributions and quintile calibration.
+- **Historical Credit-Card Model (`uci350-delay-logit-v1`):** Trained on `24,000` rows and tested on `6,000` rows from the UCI Taiwan Credit Card Default dataset (`0.7314` ROC-AUC, `0.1376` Brier score).
 
+### 4. Loan Planning & Developer API Builder (`/v3/planning/*`)
+Accessible directly from the interface or via JSON API:
+
+| API Route (POST) | Capability |
+| :--- | :--- |
+| `/v3/planning/reverse-budget` | Works backwards from an affordable monthly EMI, rate, and term to calculate maximum borrowing principal and funding gap. |
+| `/v3/planning/semester-draws` | Calculates simple interest across staggered semester draws through grace, comparing monthly interest payments against capitalization. |
+| `/v3/planning/compare-offers` | Compares two confirmed lender quotes (counting collected fees once across fee structures) by total project cost. |
+| `/v3/planning/cash-flow` | Simulates how many regular repayment months a household or business cash reserve can sustain under a temporary income shock. |
+
+The built-in **API Builder** (`/#builder`) shares the exact product catalogue and endpoints, includes worked valid and incomplete payloads to test HTTP 422 validation, and lets users preview and export redacted reports containing only selected sections.
+
+## API Overview & Quick Test
+
+| Endpoint Group | Method | Purpose |
+| :--- | :--- | :--- |
+| `/health` & `/ops/metrics` | `GET` | Service status, version, access mode, and key-protected worker latency/validation telemetry (`X-Metrics-Key`). |
+| `/v3/products` | `GET` | Machine-readable schema, policy revision, field metadata, and worked examples for all five INR products. |
+| `/v3/assessments/review`, `/complete` | `POST` | Two-step figure verification and full policy assessment with feasible alternatives. |
+| `/v3/planning/*` | `POST` | Reverse budget, semester draws, offer comparison, and cash-flow shock calculators. |
+| `/v2/auth/*`, `/v2/assessments`, `/v2/documents` | `GET/POST/PUT/DELETE` | Encrypted client workspace, linked versions, private PDFs, and bank reviewer notes (`X-Credibiliti-Request: workspace`). |
+| `/v2/research/mortgage/*`, `/v2/research/explain` | `GET/POST` | Out-of-time mortgage performance benchmarks and exact SHAP explanations. |
+| `/v1/policy`, `/v1/emi`, `/v1/eligibility`, `/v1/scenarios` | `GET/POST` | Legacy v1 personal-loan policy, EMI, eligibility, and scenario endpoints. |
+
+Test the live API from any terminal:
+
+```sh
+curl -fsS [https://credibiliti-ai-api.onrender.com/v3/products](https://credibiliti-ai-api.onrender.com/v3/products) |
+  python3 -c 'import json, sys; print(json.dumps(next(p["example"] for p in json.load(sys.stdin) if p["id"] == "vehicle")))' |
+  curl -fsS [https://credibiliti-ai-api.onrender.com/v3/assessments/review](https://credibiliti-ai-api.onrender.com/v3/assessments/review) -H 'Content-Type: application/json' --data-binary @-
+```
+
+## Run Locally
+
+### macOS Quick Launch
+1. Double-click **`Start-Credibiliti.command`** and keep the Terminal window open.
+2. Double-click **`Open Credibiliti-AI.webloc`** (or open `http://127.0.0.1:8000/`).
+
+### Python 3.12 / 3.13 (`uv` or `venv`)
 ```sh
 uv sync --frozen
 uv run --frozen uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
-
-Alternatively:
-
+Or with standard `venv` and hash-locked dependencies:
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --require-hashes -r requirements.txt
 .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers --no-access-log
 ```
 
-On macOS, `Start-Credibiliti.command` provides a double-click launcher after a compatible Python or uv installation. It opens a server process; open the displayed address in your browser. Directly opening the HTML file will not run the API.
-
-| Address | Purpose |
-| --- | --- |
-| `http://127.0.0.1:8000/` | Interactive website |
-| `http://127.0.0.1:8000/docs` | Interactive API documentation |
-| `http://127.0.0.1:8000/openapi.json` | Machine-readable API contract |
-| `http://127.0.0.1:8000/health` | Availability and access mode |
-
-The local launcher binds to loopback. For accounts on a remote device, serve the app over HTTPS with production cookie settings. On macOS, private data defaults to `~/Library/Application Support/Credibiliti-AI-API/`. Preserve both the database and its encryption key across restarts. See [storage and deployment](docs/DEPLOYMENT.md).
-
-## API example
-
+### Docker
 ```sh
-curl -fsS http://127.0.0.1:8000/v3/products |
-  python3 -c 'import json, sys; print(json.dumps(next(p["example"] for p in json.load(sys.stdin) if p["id"] == "vehicle")))' |
-  curl -fsS http://127.0.0.1:8000/v3/assessments/review -H 'Content-Type: application/json' --data-binary @-
+docker build -t credibiliti-ai-api .
 ```
 
-This example reviews a vehicle loan against the running local API and returns its financed principal, policy ID and review stage. The [API builder](http://127.0.0.1:8000/#builder) also lets you confirm the figures and request a full assessment. The following endpoints support the original personal-loan workflow.
+## Automated Verification & Documentation
 
-| Endpoint | Method | Use |
-| --- | --- | --- |
-| `/health` | GET | Health and whether a key is required |
-| `/v1/policy` | GET | Inspect the versioned example policy |
-| `/v1/emi` | POST | EMI, total repayment and total interest |
-| `/v1/eligibility` | POST | Assessment and explanations |
-| `/v1/scenarios` | POST | Re-evaluate financial alternatives |
+Every push runs `.github/workflows/checks.yml`: `73` Python tests (`pytest`), hash-locked `pip-audit`, Node DOM regression tests (`npm test`), desktop + mobile Chrome end-to-end journeys (`npm run test:journeys`), and a non-root UID `10001` Docker container smoke test (`tests/smoke_products.py`).
 
-Scenarios take an `application` containing the eligibility request. Optional `reduced_monthly_debt_inr` must be lower than current obligations. Optional co-applicant income and debt must be supplied together. Credit scores and historical delinquencies cannot be overridden through this endpoint.
+| Path | Responsibility |
+| :--- | :--- |
+| `backend/` | FastAPI app (`main.py`), 5-product policy engine (`products.py`), shared math (`engine.py`), encrypted accounts (`accounts.py`), and SHAP research models (`research.py`). |
+| `web/` | API-connected single-page interface (`index.html`, `app.js`, `product-page.js`, `workspace.js`, `planning.js`, `styles.css`, `product.css`). |
+| `training/` | Zero-dependency Python 3.12 standard-library trainers reproducing `mortgage_model.json` and `card_model.json` byte for byte. |
+| `tests/` | Calculation, endpoint, security, DOM, Chrome journey, and container smoke tests. |
+| `.github/workflows/` | Automated CI verification pipeline (`checks.yml`). |
 
-Account operations are under `/v2/auth/`. Registration and login accept an optional `role` of `client` (default) or `bank`. Usernames are unique across roles. A bank account is a self-registered practice identity for fictional cases. Its review state uses `/v2/bank/reviews`. Clients name a saved assessment with `PUT /v2/assessments/{id}/name`. Private assessment and PDF collections are under `/v2/assessments` and `/v2/documents`. Clients use the session cookie and send `X-Credibiliti-Request: workspace` on mutations. A configured deployment API key applies in addition. `POST /v2/research/mortgage/explain` accepts `orig_credit_score`, `dti_pct`, and `ltv_pct` as whole numbers. The historical credit-card endpoint remains available at `POST /v2/research/explain`.
+Additional guides:
+- [Model Card, SHAP Methodology & FinTech Limitations](docs/MODEL_CARD.md)
+- [Product Policies & API Examples](docs/PRODUCT_POLICIES.md)
+- [Deployment & Storage Architecture](docs/DEPLOYMENT.md)
+- [Security Boundaries](docs/SECURITY.md)
+- [Release Validation History](docs/VALIDATION.md)
 
-Eligibility and model-lab requests do not create records. Saving an assessment stores its input and the server-calculated result. Uploading stores the selected PDF. Account holders can delete records from My workspace. Host logs, backups, retention and key management are deployment responsibilities.
-
-## Verification
-
-```sh
-uv run --frozen pytest -q
-uv run --frozen pip-audit -r requirements.txt --disable-pip --no-deps
-npm ci --ignore-scripts
-npm test
-# Browser journeys require Google Chrome.
-npm run test:journeys
-```
-
-`uv.lock` pins the Python environment. `requirements.txt` is the production-only, hash-locked export. After an intentional dependency update, regenerate it with `uv export --frozen --no-dev --no-emit-project --format requirements-txt --output-file requirements.txt`.
-
-The Node dependencies support interface tests only; production has no Node build step. GitHub Actions runs tests, a dependency audit and a Docker build. See [validation notes](docs/VALIDATION.md) for what was actually tested for this delivery.
-
-## GitHub and deployment
-
-Repository name: **Credibiliti-AI-API**
-
-Description: **Explainable loan eligibility API with transparent policy checks, realistic what-if scenarios and a privacy-conscious web interface.**
-
-Topics: `explainable-ai`, `xai`, `fintech`, `fastapi`, `python`, `loan-eligibility`, `counterfactual-explanations`, `responsible-ai`
-
-FastAPI serves the v3.0.0 website from `web/` and calculates product decisions in `backend/products.py` using shared payment arithmetic in `backend/engine.py`. The earlier standalone prototype is available in the Git history. To use v3.0.0, start the API and open its root URL.
-
-GitHub stores and tests the source. A backend-capable host runs the API and website. GitHub Pages alone cannot run this Python service. No live endpoint has been published as part of this delivery.
-
-See [deployment instructions](docs/DEPLOYMENT.md), [explanation and policy notes](docs/MODEL_CARD.md), and [security boundaries](docs/SECURITY.md).
-
-## Project layout
-
-- `backend/`: validated contracts, policy engine and HTTP application.
-- `web/`: API-connected interface with no duplicated eligibility engine.
-- `tests/`: calculation, endpoint, security and interface regression checks.
-- `docs/`: policy interpretation, security, deployment and verification.
-- `.github/workflows/`: automated checks.
-
-Copyright Mohd Amir Ali. Third-party dataset attribution and license details appear in the model card.
+<div align="center">
+  <p>
+    Built by <a href="https://github.com/mohd-amir-ali"><strong>Mohd Amir Ali</strong></a> &middot;
+    <a href="https://techwithamir.com">techwithamir.com</a> &middot;
+    <a href="https://credibiliti-ai-api.onrender.com/">Live Demo</a>
+  </p>
+  <p><sub>Copyright Mohd Amir Ali. Third-party dataset attribution (Freddie Mac and UCI ML Repository) and license details appear in docs/MODEL_CARD.md.</sub></p>
+</div>
